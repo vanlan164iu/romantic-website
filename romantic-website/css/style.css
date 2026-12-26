@@ -1,0 +1,428 @@
+/* ===== Bảng màu ===== */
+:root {
+  --white: #fff;
+  --pastel: #fadadd;
+  --blush: #ffe4ec;
+  --peach: #ffb6c1;
+  --rose: #f28ba8;
+  --red: #efa1a1;
+  --ink: #5c4650;
+  --shadow: 0 10px 30px rgba(242, 139, 168, 0.2);
+  --script: "Dancing Script", cursive;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html,
+body {
+  overflow-x: hidden;
+}
+body {
+  font:
+    500 17px/1.75 "Quicksand",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1,
+h2 {
+  font-family: var(--script);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+}
+h2 {
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  margin-bottom: 28px;
+}
+
+/* Chừa safe area của iPhone */
+section {
+  position: relative;
+  padding: 72px max(22px, env(safe-area-inset-right)) 72px
+    max(22px, env(safe-area-inset-left));
+}
+section > * {
+  max-width: 620px;
+  margin-inline: auto;
+}
+main {
+  animation: fadeIn 0.9s both;
+}
+
+/* ===== Nút ===== */
+.btn {
+  min-height: 52px;
+  padding: 12px 30px;
+  border: 2px solid var(--peach);
+  border-radius: 99px;
+  background: var(--peach);
+  color: var(--ink);
+  font:
+    700 1.05rem "Quicksand",
+    sans-serif;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.music {
+  position: fixed;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--peach);
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--ink);
+  font:
+    700 0.85rem "Quicksand",
+    sans-serif;
+  cursor: pointer;
+}
+
+/* ===== Trái tim bay & pháo hoa ===== */
+#floating {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+#floating span {
+  position: absolute;
+  bottom: -40px;
+  color: var(--rose);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+#floating i {
+  position: absolute;
+  font-style: normal;
+  font-size: 1.4rem;
+}
+@keyframes rise {
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* ===== 1. Phong bì ===== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  overflow: auto;
+  background: linear-gradient(var(--white), var(--blush));
+  transition: opacity 0.8s;
+}
+.intro.leave {
+  opacity: 0;
+  pointer-events: none;
+}
+.envelope {
+  position: relative;
+  flex-shrink: 0;
+  width: min(280px, 76vw);
+  height: 180px;
+  margin-top: 66px;
+  perspective: 800px;
+  filter: drop-shadow(0 14px 18px rgba(242, 139, 168, 0.3));
+}
+.envelope div {
+  position: absolute;
+}
+.env-back {
+  inset: 0;
+  border-radius: 14px;
+  background: var(--red);
+}
+.env-letter {
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  height: 150px;
+  z-index: 1;
+  padding-top: 12px;
+  border-radius: 10px;
+  background: var(--white);
+  text-align: center;
+  font-size: 2rem;
+  transition: transform 1s 0.6s;
+}
+.env-front {
+  inset: 0;
+  z-index: 2;
+  border-radius: 0 0 14px 14px;
+  background: var(--pastel);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 108px;
+  z-index: 3;
+  background: var(--peach);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition:
+    transform 0.7s,
+    z-index 0s 0.35s;
+}
+.env-seal {
+  left: calc(50% - 26px);
+  top: 80px;
+  z-index: 4;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 1.5rem;
+  animation: beat 1.3s infinite;
+  transition: opacity 0.3s;
+}
+.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.open .env-letter {
+  transform: translateY(-84px);
+}
+.open .env-seal {
+  opacity: 0;
+  animation: none;
+}
+@keyframes beat {
+  15% {
+    transform: scale(1.18);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+}
+
+/* ===== 2. Lời nhắn ===== */
+.message,
+.final {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.message {
+  background: linear-gradient(var(--blush), var(--white));
+}
+.message > *,
+.final > * {
+  width: 100%;
+}
+.paper {
+  text-align: center;
+  font-size: 1.15rem;
+}
+.paper p {
+  min-height: 2em;
+}
+.ghost {
+  visibility: hidden;
+}
+.hint {
+  margin-top: 36px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.hint.show {
+  opacity: 0.8;
+}
+
+/* ===== 3. Album polaroid ===== */
+.album {
+  display: grid;
+  gap: 36px;
+}
+.polaroid {
+  width: min(100%, 320px);
+  margin-inline: auto;
+  padding: 12px 12px 16px;
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  rotate: -2.5deg;
+}
+.polaroid:nth-child(even) {
+  rotate: 2.5deg;
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.polaroid figcaption {
+  padding-top: 10px;
+  font: 700 1.4rem/1.4 var(--script);
+  text-align: center;
+}
+
+/* ===== 4. Thẻ lời nhắn (so le như đang trò chuyện) ===== */
+.cards {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+.cards li {
+  position: relative;
+  width: 88%;
+  padding: 22px 24px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--blush);
+}
+.cards li:nth-child(even) {
+  justify-self: end;
+  border-radius: 24px 24px 6px 24px;
+  background: var(--pastel);
+}
+.cards li::after {
+  content: attr(data-icon);
+  position: absolute;
+  top: -18px;
+  right: -6px;
+  font-size: 1.6rem;
+  transform: scale(0);
+  transition: transform 0.6s 0.5s;
+}
+.cards li.show::after {
+  transform: scale(1);
+}
+
+/* ===== 5. Lá thư lời hứa ===== */
+.letter {
+  padding: 44px 28px;
+  border-radius: 24px;
+  background: #fff5f8;
+  outline: 1px dashed var(--peach);
+  outline-offset: -10px;
+  box-shadow: var(--shadow);
+}
+.letter p {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 1.2s,
+    transform 1.2s;
+}
+.letter p + p {
+  margin-top: 18px;
+}
+.letter.show p {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== 6. Câu hỏi cuối ===== */
+.final {
+  align-items: center;
+  background: var(--pastel);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  transition: background 0.8s;
+}
+.final.done {
+  background: #ffc9d4;
+}
+.answers {
+  display: grid;
+  gap: 16px;
+  max-width: 340px;
+}
+.answers .alt {
+  background: var(--white);
+  border-color: var(--rose);
+}
+.yay {
+  font: 700 2.1rem/1.6 var(--script);
+  text-align: center;
+  white-space: pre-line;
+  animation: fadeIn 1.2s both;
+}
+
+/* Hiện dần khi cuộn đến */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ===== Màn hình lớn ===== */
+@media (min-width: 768px) {
+  section > .album {
+    max-width: 920px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+/* ===== Giảm chuyển động ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

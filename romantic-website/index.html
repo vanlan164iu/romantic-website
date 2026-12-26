@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Gửi em, với tất cả yêu thương 💗</title>
+    <meta name="description" content="Một lá thư nhỏ anh dành riêng cho em." />
+    <meta name="theme-color" content="#FFE4EC" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <noscript>Hãy bật JavaScript để mở lá thư nhé.</noscript>
+    <!-- Lớp trái tim bay -->
+    <div id="floating" aria-hidden="true"></div>
+    <button id="musicBtn" class="music" type="button">🎵 Bật nhạc</button>
+
+    <!-- 1. Màn hình chào -->
+    <section id="intro" class="intro">
+      <p data-text="to"></p>
+      <div class="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-letter">💌</div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">❤&#xFE0E;</div>
+      </div>
+      <h1 data-text="introTitle"></h1>
+      <button id="openBtn" class="btn" type="button">Mở lá thư 💌</button>
+    </section>
+
+    <main id="story" hidden>
+      <!-- 2. Lời nhắn -->
+      <section class="message" aria-labelledby="h-msg">
+        <h2 id="h-msg" data-text="messageTitle"></h2>
+        <div id="typing" class="paper"></div>
+        <p class="hint">↓</p>
+      </section>
+
+      <!-- 3. Album -->
+      <section aria-labelledby="h-album">
+        <h2 id="h-album">Những khoảnh khắc</h2>
+        <div id="album" class="album"></div>
+      </section>
+
+      <!-- 4. Điều anh muốn nói -->
+      <section aria-labelledby="h-words">
+        <h2 id="h-words">Những điều anh muốn nói</h2>
+        <ul id="cards" class="cards"></ul>
+      </section>
+
+      <!-- 5. Lời hứa -->
+      <section aria-labelledby="h-promise">
+        <h2 id="h-promise">Điều anh muốn dành cho em</h2>
+        <article id="promise" class="letter reveal"></article>
+      </section>
+
+      <!-- 6. Câu hỏi cuối -->
+      <section id="final" class="final" aria-labelledby="h-final">
+        <h2 id="h-final" data-text="question"></h2>
+        <div id="answers" class="answers"></div>
+        <p id="yay" class="yay" role="status" hidden></p>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
